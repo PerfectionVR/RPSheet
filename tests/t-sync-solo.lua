@@ -262,16 +262,53 @@ Section("a creature's action", function()
     Eq(R.CREATURES["Felhound"].forces[1].kind, "bonus", "a bonus action is known as one")
     Eq(R.CREATURES["Gelihast"].forces[1].swap, 2, "and what takes the place of two attacks")
     Eq(R.CREATURES["Mechanostrider"].attacksPerAction, 1, "a creature without more has one attack")
-    local function ToWhelp()
+    Eq(R.CREATURES["Doomguard"].actionText, "2 Fel Claw and 1 Gore", "the list knows which attacks an action is")
+    Eq(R.CREATURES["Naga Myrmidon"].actionText, "3 Ocean Blade or 2 Trident", "and when it is one kind or another")
+    Eq(R.CREATURES["Illidan Stormrage"].forces[2].swapFor, "Flame Crash", "and which attack a forced save takes the place of")
+    Eq(R.CREATURES["Edwin VanCleef"].forces[1].kind, "rider", "a save that comes with a hit is no action")
+    for name, creature in pairs(R.CREATURES) do
+        local known = {}
+        for _, attack in ipairs(creature.attacks) do known[attack.name] = true end
+        for _, force in ipairs(creature.forces) do known[force.name] = true end
+        for _, option in ipairs(creature.options) do
+            for _, slot in ipairs(option) do
+                Check(not slot.name or known[slot.name], name .. " attacks with what it has: " .. tostring(slot.name))
+            end
+        end
+        for standIn, how in pairs(creature.standIns) do
+            Check(known[standIn] and (not how.slot or known[how.slot]), name .. " has what stands in: " .. standIn)
+        end
+    end
+    local function To(turnOf)
         maren:Do(F.NextTurn)
         world:Advance(2)
-        for _ = 1, 8 do
-            if F.session.turn ~= key then
+        for _ = 1, 10 do
+            if F.session.turn ~= turnOf then
                 maren:Do(F.NextTurn)
                 world:Advance(2)
             end
         end
     end
+    local function ToWhelp() To(key) end
+    -- three of one attack or two of another, not a mix
+    maren:Do(F.AddCreature, "Naga Myrmidon")
+    world:Advance(2)
+    local naga = Key("Naga Myrmidon")
+    To(naga)
+    Eq(F.session.turn, naga, "the naga's turn comes up")
+    F.target = F.Me()
+    Eq(F.CreatureAttacksLeft(naga), 3, "it has up to three attacks")
+    dice = { 2 }
+    maren:Do(F.CreatureStrike, 2)
+    world:Advance(3)
+    Eq(F.CreatureAttacksLeft(naga), 1, "after a Trident attack it has one more")
+    Check(tostring(F.CreatureWhy("attack", 1, naga)):find("along with the others", 1, true), "and that is no Ocean Blade: " .. tostring(F.CreatureWhy("attack", 1, naga)))
+    Check(not F.CreatureWhy("attack", 2, naga), "but a second Trident")
+    dice = { 2 }
+    maren:Do(F.CreatureStrike, 2)
+    world:Advance(3)
+    Check(F.CreatureWhy("attack", 2, naga), "two Trident attacks are its action")
+    dice = {}
     if F.session.turn ~= key then ToWhelp() end
     Eq(F.session.turn, key, "the whelp's turn comes up")
     F.target = F.Me()
@@ -310,6 +347,10 @@ Section("a creature's action", function()
     ToWhelp()
     Check(SaidSince(said, "rolls a 5: Emerald Gas Breath is back."), "a 5 brings it back")
     Check(not F.CreatureWhy("force", 1, key, F.Me()), "and it can breathe again")
+    dice = { 1, 1, 1, 1, 1, 1, 1, 1 }
+    maren:Do(F.CreatureForce, 1)
+    world:Advance(2)
+    F.owedSave, F.pendingSaves[F.Me()] = nil, nil
     dice = {}
     F.target = nil
 end)
@@ -320,6 +361,12 @@ Section("a reload", function()
     F, R, addon = maren.ns.Fight, maren.ns.Rules, maren.addon
     local _, felguard = Key("Felguard")
     Check(F.IsOwner() and felguard and F.Template(felguard), "the session and its creatures, with their templates, are back")
+    local whelp = Key("Green Dragonflight Whelp")
+    Eq(F.session.turn, whelp, "it is still the whelp's turn")
+    Check(F.CreatureWhy("attack", 1, whelp), "which has used its action, as before the reload")
+    maren:Do(F.CreatureAnotherAction)
+    Check(tostring(F.CreatureWhy("force", 1, whelp, F.Me())):find("already caught", 1, true), "who its breath caught is still caught")
+    Check(addon.db.char.fightCreatures.kept[whelp].spent[1], "and its breath is still used up")
     maren:Do(F.End)
     world:Advance(2)
     Check(not F.session, "and the session ends")

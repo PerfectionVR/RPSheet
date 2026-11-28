@@ -98,7 +98,7 @@ local function Budget(key)
     local left, most = F.CreatureAttacksLeft(key), F.CreatureAttacks(key)
     if not left then return "" end
     if left == 0 then return ". Its action is used" end
-    return most > 1 and (". %d of %d attacks left"):format(left, most) or ""
+    return most > 1 and (". Attacks left: %d"):format(left) or ""
 end
 
 -- A button of the creature's turn: greyed with the reason when its action is used.

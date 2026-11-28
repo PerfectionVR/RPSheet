@@ -5,12 +5,18 @@
 --       saves = { DEX = 9, ... },         every ability: the listed bonus, or the modifier
 --       resist, immune, vulnerable        { fire = true, ... }
 --       conditionImmune                   { "charmed", ... }
---       attacksPerAction                  how many attacks its action is
+--       attacksPerAction                  the most attacks its action is
+--       options = { { { count, name }, ... }, ... }   the ways to make them: each a list of
+--           so many of one attack (name nil: of any)
+--       standIns = { [name] = { slot, most } }   an attack or forced save that takes the
+--           place of one of them: of the attack `slot` (nil: any), at most `most` times
+--       actionText                        "2 Fel Claw and 1 Gore", or nil for one attack
 --       attacks = { { name, reach = "m" | "r" | "mr", hit, parts, legendary }, ... }
---       forces = { { name, stat, dc, parts, half, kind, recharge, perDay, with, swap }, ... }
---           saves it makes others roll. kind: "action", "bonus", "reaction", "legendary"
---           or "trait"; recharge: the least d6 roll that brings it back; perDay: uses;
---           with: used along with its attacks; swap: attacks it takes the place of
+--       forces = { { name, stat, dc, parts, half, kind, recharge, perDay, with, swap, swapFor }, ... }
+--           saves it makes others roll. kind: "action", "bonus", "reaction", "legendary",
+--           "trait" or "rider" (it comes with the attack of its name); recharge: the least d6 roll that brings it back; perDay: uses;
+--           with: used along with its attacks; swap: attacks it takes the place of;
+--           swapFor: which attack, when it isn't any
 --   }
 --   parts = { { count, sides, flat, type }, ... }: dice, what is added, and the damage
 --   type (nil when the creature's player picks it)
@@ -53,6 +59,32 @@ local function Challenge(cr)
     return over and tonumber(over) / tonumber(under) or tonumber(cr) or 0
 end
 
+-- "M2 Claw+1 Bite>Mind Web=Claw": the ways to attack, what can stand in, and the words.
+local function Action(creature, text)
+    local body, rest = text:match("^M([^>]*)(.*)$")
+    creature.options, creature.standIns, creature.attacksPerAction = {}, {}, 1
+    if not body then
+        creature.options[1] = { { count = 1 } }
+        return
+    end
+    local ways = {}
+    for way in body:gmatch("[^/]+") do
+        local option, total, words = {}, 0, {}
+        for count, name in way:gmatch("(%d+) ?([^+]*)") do
+            option[#option + 1] = { count = tonumber(count), name = name ~= "" and name or nil }
+            total = total + tonumber(count)
+            words[#words + 1] = name ~= "" and (count .. " " .. name) or (count .. " attacks")
+        end
+        creature.options[#creature.options + 1] = option
+        creature.attacksPerAction = math.max(creature.attacksPerAction, total)
+        ways[#ways + 1] = table.concat(words, " and ")
+    end
+    creature.actionText = table.concat(ways, " or ")
+    for name, tail in rest:gmatch(">([^>=*]+)([^>]*)") do
+        creature.standIns[name] = { slot = tail:match("^=(.+)$"), most = tonumber(tail:match("^%*(%d+)$")) }
+    end
+end
+
 R.CREATURES, R.CREATURE_ORDER = {}, {}
 for line in R.CREATURE_DATA:gmatch("[^\r\n]+") do
     local f = {}
@@ -61,7 +93,7 @@ for line in R.CREATURE_DATA:gmatch("[^\r\n]+") do
         name = f[1], size = SIZES[f[2]] or f[2], kind = f[3]:match("^%a+"), cr = f[4], challenge = Challenge(f[4]),
         ac = tonumber(f[5]), hp = tonumber(f[6]), init = tonumber(f[7]),
         mods = {}, saves = {}, resist = Set(f[10]), immune = Set(f[11]), vulnerable = Set(f[12]),
-        conditionImmune = {}, attacksPerAction = tonumber(f[14]:match("^M(%d+)$")) or 1, attacks = {}, forces = {},
+        conditionImmune = {}, attacks = {}, forces = {},
     }
     local scores = {}
     for score in f[8]:gmatch("%d+") do scores[#scores + 1] = tonumber(score) end
@@ -84,6 +116,13 @@ for line in R.CREATURE_DATA:gmatch("[^\r\n]+") do
             recharge = tonumber(flags:match("r(%d)")), perDay = tonumber(flags:match("d(%d)")),
             with = flags:find("w", 1, true) ~= nil or nil, swap = tonumber(flags:match("x(%d)")),
         }
+    end
+    Action(creature, f[14])
+    for _, force in ipairs(creature.forces) do
+        for _, attack in ipairs(creature.attacks) do
+            if attack.name == force.name and force.kind == "action" then force.kind = "rider" end
+        end
+        force.swapFor = force.swap and creature.standIns[force.name] and creature.standIns[force.name].slot or nil
     end
     R.CREATURES[creature.name] = creature
     R.CREATURE_ORDER[#R.CREATURE_ORDER + 1] = creature.name
