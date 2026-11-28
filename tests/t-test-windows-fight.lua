@@ -266,8 +266,10 @@ for index, key in ipairs(R.CLASS_ORDER) do
                 end
                 FT.target = FT.Me()
                 Ask(label, "Fel Claw")
-                Ask(label, "Gore")
                 Ask(label, "Fel Claw")
+                if not FT.CreatureWhy("attack", 1, doomguard) then Problem(label .. ": the creature can make a third Fel Claw attack") end
+                if FT.CreatureWhy("attack", 2, doomguard) then Problem(label .. ": the creature can't make its Gore attack after two Fel Claws") end
+                Ask(label, "Gore")
                 if not FT.CreatureWhy("attack", 1, doomguard) then Problem(label .. ": the creature can attack a fourth time in its turn") end
                 Look(label .. " the creature's turn, its action used")
                 Ask(label, "Another action")

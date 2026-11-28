@@ -1033,3 +1033,15 @@ parser), `Integrations/FightStatBlocks.lua`, `UI/FightWindowCreatures.lua`.
   the session what is used up. `F.CreatureTurnStarts(key)`, called where the owner's
   client moves the turn (`Advance` in FightOwner.lua), rolls for what recharges.
   `F.ForceNote(force)` is the few words on the button.
+
+## Changed in 0.19.0: which attacks an action is
+
+- **`Data/CreatureList.lua`**: field 14 can spell the action out: `M2 Claw+1 Bite`,
+  `M3 Blade/2 Trident`, and after it what stands in for an attack (`>Name`,
+  `>Name*1`, `>Name=Claw`). `Data/Creatures.lua` makes that `options`, `standIns`
+  and `actionText`, sets a force's `swapFor`, and calls a force with the name of an
+  attack a `rider`.
+- **`Integrations/FightCreatureTurn.lua`**: `Fits` tries what was made this turn
+  against each option; an attack or a swap is refused when it fits none. The turn's
+  count and what is used up live in `db.char.fightCreatures`, under the session's
+  id, so they are there after a reload and gone with the next session.

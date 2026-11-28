@@ -212,7 +212,7 @@ function F.CreatureSummary(template)
             #force.parts > 0 and (", " .. R.DamagePartsText(force.parts)) or "", force.half and ", half on a success" or "",
             note ~= "" and ("; " .. note) or "")
     end
-    if template.attacksPerAction > 1 then lines[#lines + 1] = ("Its action is %d attacks."):format(template.attacksPerAction) end
+    if template.actionText then lines[#lines + 1] = ("Its action is %s.%s"):format(template.actionText, F.StandInText(template)) end
     return table.concat(lines, "\n")
 end
 

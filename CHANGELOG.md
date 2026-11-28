@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.19.0
+
+- A creature's attacks are held to the ones its action is made of: a doomguard makes
+  two Fel Claw attacks and one Gore, not three of either, and a naga myrmidon three
+  Ocean Blade attacks or two with its Trident, not a mix. A greyed attack says what
+  the action is.
+- A save that takes the place of one certain attack takes that one, and its button
+  says which. A save that comes with a hit of an attack is no longer held against
+  the action.
+- What a creature has used up, and what it has done this turn, is kept over a reload.
+
+
 ## 0.18.0
 
 - Every creature of the list has its own number of attacks: a Dragonflight whelp

@@ -291,4 +291,6 @@ Blocked messages and versions:
 - [ ] O39. With no one picked click your attack. *Nothing is rolled; the row asks who the attack is for. Click the creature: the attack is rolled and the log says whether it hits. Do it again and click "Call it off": nothing is rolled, the attack is not spent.*
 - [ ] O40. On the turn of a Green Dragonflight Whelp click Rend until it greys. *Three attacks; the line above counts what is left; the greyed button says why; Emerald Gas Breath is greyed too. "Another action" frees them. The next round they are free again.*
 - [ ] O41. On the whelp's turn click Emerald Gas Breath (its button says "recharge 5-6"). *Rend greys. Each later turn of the whelp starts with a line in the log, "rolls a 3: Emerald Gas Breath is not back yet" or "rolls a 5: ... is back", and the button is greyed until it is back.*
-- [ ] O42. On a Felhound's turn make its two attacks and click Drink Magic ("bonus action"). *Both go; a second Drink Magic on the same combatant is refused.*
+- [ ] O42. On a Felhound's turn make its Bite and its Grappling Tentacles attack and click Drink Magic ("bonus action"). *All go; a second Bite is refused; a second Drink Magic on the same combatant is refused.*
+- [ ] O43. On a Doomguard's turn click Fel Claw twice. *Fel Claw greys and says its action is 2 Fel Claw and 1 Gore; Gore still goes. On a Naga Myrmidon's turn, after one Trident attack Ocean Blade is greyed and one more Trident goes.*
+- [ ] O44. Use a whelp's breath, then `/reload`. *The breath is still greyed, and attacks made this turn are still counted.*
