@@ -201,7 +201,9 @@ for index, key in ipairs(R.CLASS_ORDER) do
                 Ask(label, "Felguard")
                 Dismiss()
                 if FT.aiming or FT.target ~= felguard then Problem(label .. ": picking a target didn't aim the attack") end
-                local last = F.Plain(FT.LogText(FT.LogLines()[#FT.LogLines()]) or "")
+                -- (a hit is followed by the damage the creature takes)
+                local last = ""
+                for index = lines + 1, #FT.LogLines() do last = last .. " " .. F.Plain(FT.LogText(FT.LogLines()[index]) or "") end
                 if #FT.LogLines() == lines or not (last:find("hit", 1, true) or last:find("miss", 1, true)) then
                     Problem(label .. ": the aimed attack wasn't resolved: " .. last:sub(1, 80))
                 end

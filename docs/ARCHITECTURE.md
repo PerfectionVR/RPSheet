@@ -1078,3 +1078,10 @@ parser), `Integrations/FightStatBlocks.lua`, `UI/FightWindowCreatures.lua`.
   the line being built is kept as `{ amount, type }` (`F.NoteDamage` for damage
   without dice). `FightGate.lua` sends them as `damage` with an attack's line, and
   `F.owner.A` hands them to `F.Hurt` when `F.HitText` says hit or crit.
+
+## Changed in 0.23.0: a fight locks the character
+
+- **`Integrations/FightLock.lua`**: `F.Locked()` is true for a joined character once
+  initiative is called. It wraps the rests, `LevelDown`, `ns.OpenLevelDialog` and
+  `ns.OpenWizard`; `Options/Root.lua` sets it as `disabled` on the tabs that edit
+  the character and shows a line above them.

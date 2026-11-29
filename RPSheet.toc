@@ -456,6 +456,7 @@ Integrations\FightOwnerTools.lua
 Integrations\FightStatBlocks.lua
 Integrations\FightCreatureTurn.lua
 Integrations\FightLog.lua
+Integrations\FightLock.lua
 UI\FightWindowRoster.lua
 UI\FightWindowTarget.lua
 UI\FightWindowTurn.lua

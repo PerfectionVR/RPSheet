@@ -26,6 +26,19 @@ ns.options = {
 for key, tab in pairs(Opt.tabs) do
     ns.options.args[key] = tab
 end
+
+-- A character in a fight is not changed (Integrations/FightLock.lua): the tabs that
+-- change it are greyed, and a line above them says why.
+local function Locked()
+    return ns.Fight ~= nil and ns.Fight.Locked ~= nil and ns.Fight.Locked()
+end
+ns.options.args.locked = {
+    type = "description", order = 0, fontSize = "medium", hidden = function() return not Locked() end,
+    name = Opt.RED .. "Your character is in a fight. It can't be changed until the fight is over, or until you leave it.|r\n",
+}
+for _, key in ipairs({ "customize", "character", "transfer" }) do
+    ns.options.args[key].disabled = Locked
+end
 for key, page in pairs(Opt.custom) do
     customize.args[key] = page
 end

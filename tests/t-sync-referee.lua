@@ -187,8 +187,24 @@ Section("an attack that hits deals its damage", function()
     maren:Do(maren.addon.Attack, maren.addon, nil, {})
     world:Advance(4)
     Eq(member.hp, hp, "a miss deals nothing")
+end)
+
+Section("a character in a fight is not changed", function()
+    local F = Fight(maren)
+    Check(Fight(laura).Locked(), "a fight locks the character")
+    local printed = #laura.printed
+    laura:Do(laura.addon.LongRest, laura.addon)
+    local told = false
+    for index = printed + 1, #laura.printed do
+        if tostring(laura.printed[index]):find("a long rest waits", 1, true) then told = true end
+    end
+    Check(told, "a long rest is held back, with the reason")
+    Check(laura.ns.options.args.customize.disabled() and laura.ns.options.args.character.disabled(), "the pages that edit the character are greyed")
+    Check(not laura.ns.options.args.locked.hidden(), "and a line says why")
+    Check(not laura.ns.options.args.general.disabled, "the settings stay open")
     maren:Do(F.End)
     world:Advance(2)
+    Check(not Fight(laura).Locked() and not laura.ns.options.args.customize.disabled(), "after the fight everything is open again")
 end)
 
 world:CheckClean("referee")
