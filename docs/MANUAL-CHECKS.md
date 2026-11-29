@@ -297,3 +297,7 @@ Blocked messages and versions:
 - [ ] O45. Look at the tiles of a fight with a player of your party and a creature in it. *The player's tile shows their portrait, the creature's an icon of its type; neither is a green square. The tile of whoever's turn it is has a coloured frame, the picked one a red one, and someone who is down is greyed.*
 - [ ] O46. Click an attack with no one picked, then a tile. *"Who is ... for? Click their picture above." and the attack goes at them. A click on your own tile while it asks does nothing.*
 - [ ] O47. In WoW Forever, look at the same tiles. *Players have their portraits there too.*
+- [ ] O48. Two players, A runs the session. B attacks on their turn. *The line is as before: no "the die is their own", no "refused".*
+- [ ] O49. B sets rolls to "Self only" and rolls a check in the session. *The roll takes a moment longer and A's game announces it without "the die is their own".*
+- [ ] O50. B changes their hit points upward under Customize during the fight. *A's log says "hit points went from ... to ..., with nothing rolled or said."*
+- [ ] O51. In WoW Forever, B attacks in A's session. *The attack is announced and resolved; no "the die is their own".*

@@ -95,12 +95,15 @@ function RPSheet:Announce(text, speaker)
     local check = lastCheck
     lastCheck = nil
     if not F.Mine() then return Announce(self, text) end
+    local data = { text = text, target = F.Target() }
     if pending and F.Running() and GetTime() - pending.at < PENDING then
-        F.Charge(pending.cost, pending.name, Slots(self) < pending.slots)
+        local slot = Slots(self) < pending.slots
+        F.Charge(pending.cost, pending.name, slot)
+        -- What it cost goes along: the owner's game counts the turn too (FightReferee.lua).
+        data.cost, data.name, data.slot = pending.cost, pending.name, slot or nil
     end
     pending = nil
-    local data = { text = text, target = F.Target() }
-    if check then data.attack, data.total, data.die = check.attack, check.total, check.die end
+    if check then data.attack, data.total, data.die, data.initiative = check.attack, check.total, check.die, check.initiative or nil end
     -- The saving throw the owner asked for: the owner's client says how it went.
     local owed = F.owedSave
     if check and owed and check.label:find(owed.stat:lower() .. " save", 1, true) then

@@ -1056,3 +1056,18 @@ parser), `Integrations/FightStatBlocks.lua`, `UI/FightWindowCreatures.lua`.
   has the icon for everyone else.
 - **`UI/FightWindowRoster.lua`** builds the tiles; a click goes to `F.PickTarget`
   (`UI/FightWindowTarget.lua`), which also answers an attack that waits.
+
+## Changed in 0.21.0: the owner's game is the referee
+
+- **`Integrations/FightReferee.lua`** (owner's side): `F.RefereeCharge` counts a
+  line's `cost`, `name` and `slot` (sent by `FightGate.lua`) against the sender's
+  turn, in `db.char.fightReferee`; `F.RefereeSaw` matches a line's die against the
+  d20s seen in the game's roll lines (it wraps `CHAT_MSG_SYSTEM`) or handed out;
+  `F.RefereeInitiative` and `F.RefereeChange` hold `R` and `H` messages. They are
+  called from `F.owner.A`, `.R`, `.H` and where a turn starts in `FightOwner.lua`.
+- **`Integrations/FightDice.lua`** (player's side): where the game can't roll, a d20
+  in a session is asked of the owner (`X`, answered by `Y`), with the usual roll
+  after three seconds without an answer.
+- A member has `attacks`, the attacks of a player's Attack action.
+- **Tests:** `tests/t-sync-referee.lua` forges lines from a player's client. The
+  test world now shows a roll to everyone of the roller's group, as the game does.

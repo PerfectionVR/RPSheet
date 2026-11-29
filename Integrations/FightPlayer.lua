@@ -12,6 +12,7 @@ local function Describe()
     return {
         name = RPSheet:GetCharacterName(), ac = RPSheet:AC(), hp = RPSheet:State().hp or 0,
         max = RPSheet:MaxHP(), dex = RPSheet:Mod("DEX"),
+        attacks = F.AttacksPerAction(), -- of the Attack action: the owner's game counts them (FightReferee.lua)
     }
 end
 
