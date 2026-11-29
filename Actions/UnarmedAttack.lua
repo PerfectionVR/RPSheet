@@ -46,6 +46,8 @@ function RPSheet:UnarmedAttack(mode, answers)
     local toHit, damage = self:UnarmedNumbers()
     self:RollTest(mode, function(d20, note, extra)
         local crit = d20 >= self:CritFrom()
+        -- (in a combat session the target takes it on a hit: Integrations/FightDamage.lua)
+        if ns.Fight and ns.Fight.NoteDamage then ns.Fight.NoteDamage(damage, "bludgeoning") end
         self:Announce(("attacks with %s - %s, %d bludgeoning damage%s"):format(ns.Mark(NAME),
             ns.RollText.Check("to hit", d20, toHit, note, extra), damage, crit and " (a critical hit: no die to double)" or ""))
     end)

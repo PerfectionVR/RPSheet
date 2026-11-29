@@ -448,6 +448,7 @@ Integrations\FightPlayer.lua
 Integrations\FightTurn.lua
 Integrations\FightGate.lua
 Integrations\FightDice.lua
+Integrations\FightDamage.lua
 Integrations\FightActions.lua
 Integrations\FightTimers.lua
 Integrations\FightCreatures.lua

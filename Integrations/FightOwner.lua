@@ -271,13 +271,16 @@ function F.owner.A(sender, data)
         return
     end
     if player and die and not F.RefereeSaw(sender, die) then text = text .. " [the die is their own: this game didn't see it rolled]" end
-    if target and data.attack == true and total and die then text = F.HitText(text, target, total, die) end
+    local result
+    if target and data.attack == true and total and die then text, result = F.HitText(text, target, total, die) end
     -- A saving throw the owner asked for (FightOwnerTools.lua).
     local dc = F.Num(data.save, 1, 40, nil)
     if dc and total then
         text = ("%s - %s against DC %d"):format(text, total >= dc and "succeeds" or "fails", dc)
     end
     Say(text, member)
+    -- The damage rolled with an attack that hits (FightDamage.lua).
+    if result == "hit" or result == "crit" then F.Hurt(data.target, F.CleanDamage(data.damage)) end
     -- Damage that waited for the save follows it (FightStatBlocks.lua).
     if dc and total then F.SaveResolved(sender, total >= dc, dc) end
 end
