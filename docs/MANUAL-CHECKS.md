@@ -301,3 +301,5 @@ Blocked messages and versions:
 - [ ] O49. B sets rolls to "Self only" and rolls a check in the session. *The roll takes a moment longer and A's game announces it without "the die is their own".*
 - [ ] O50. B changes their hit points upward under Customize during the fight. *A's log says "hit points went from ... to ..., with nothing rolled or said."*
 - [ ] O51. In WoW Forever, B attacks in A's session. *The attack is announced and resolved; no "the die is their own".*
+- [ ] O52. On your turn click a Felguard's tile and attack with a weapon until you hit. *The log says the hit and then "Felguard takes ... damage"; its bar goes down by what your line rolled (fire is halved). A miss changes nothing.*
+- [ ] O53. Two players: B hits A. *A's sheet takes the damage, as when the session's owner deals it.*

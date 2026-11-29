@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.0
+
+- A player's attack that hits deals its damage by itself: a creature of the session's
+  owner loses the hit points, with its resistances, immunities and vulnerabilities,
+  and another player takes it on their own sheet. Until now the owner typed it in.
+
+
 ## 0.21.0
 
 - The game of whoever runs a session is now the referee of the players' turns, not

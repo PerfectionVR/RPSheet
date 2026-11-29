@@ -1071,3 +1071,10 @@ parser), `Integrations/FightStatBlocks.lua`, `UI/FightWindowCreatures.lua`.
 - A member has `attacks`, the attacks of a player's Attack action.
 - **Tests:** `tests/t-sync-referee.lua` forges lines from a player's client. The
   test world now shows a roll to everyone of the roller's group, as the game does.
+
+## Changed in 0.22.0: a player's hit deals its damage
+
+- **`Integrations/FightDamage.lua`** wraps `ns.RollText.Dice`: every damage roll of
+  the line being built is kept as `{ amount, type }` (`F.NoteDamage` for damage
+  without dice). `FightGate.lua` sends them as `damage` with an attack's line, and
+  `F.owner.A` hands them to `F.Hurt` when `F.HitText` says hit or crit.

@@ -94,6 +94,7 @@ function RPSheet:Announce(text, speaker)
     if speaker ~= nil then return Announce(self, text, speaker ~= true and speaker or nil) end
     local check = lastCheck
     lastCheck = nil
+    local dealt = F.TakeRolledDamage() -- (FightDamage.lua)
     if not F.Mine() then return Announce(self, text) end
     local data = { text = text, target = F.Target() }
     if pending and F.Running() and GetTime() - pending.at < PENDING then
@@ -104,6 +105,8 @@ function RPSheet:Announce(text, speaker)
     end
     pending = nil
     if check then data.attack, data.total, data.die, data.initiative = check.attack, check.total, check.die, check.initiative or nil end
+    -- An attack's damage goes along: on a hit the target takes it.
+    if check and check.attack and #dealt > 0 then data.damage = dealt end
     -- The saving throw the owner asked for: the owner's client says how it went.
     local owed = F.owedSave
     if check and owed and check.label:find(owed.stat:lower() .. " save", 1, true) then
