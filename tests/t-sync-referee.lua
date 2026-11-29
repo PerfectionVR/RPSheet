@@ -142,7 +142,52 @@ Section("the next turn", function()
     local said = #maren.said
     Forge(thok, "A", { text = "reacts once more", cost = "REACTION" })
     Check(not (SaidSince(said, "reacts once more") or ""):find("refused", 1, true), "their own turn gives the reaction back")
-    maren:Do(Fight(maren).End)
+end)
+
+Section("an attack that hits deals its damage", function()
+    local F = Fight(maren)
+    maren:Do(F.NextTurn) -- past Thok: Laura's turn
+    world:Advance(2)
+    Eq(F.session.turn, laura.full, "the round goes round")
+    Fight(laura).target = thok.full
+    local hp, said = thok.addon:State().hp, #maren.said
+    laura.rolls = { 20, 3, 3, 3, 3 }
+    laura:Do(laura.addon.Attack, laura.addon, nil, {})
+    world:Advance(6)
+    Check(SaidSince(said, "critical hit on Thok"), "a player's attack hits another: " .. tostring(SaidSince(said, "Laura attacks")))
+    Check(thok.addon:State().hp < hp, "and their sheet takes the damage that was rolled with it")
+    -- a creature of the owner's takes it in the owner's game
+    maren:Do(F.AddCreature, "Felguard")
+    world:Advance(3)
+    local felguard
+    for key, member in pairs(F.session.members) do
+        if member.name == "Felguard" then felguard = key end
+    end
+    laura:Do(Fight(laura).EndTurn)
+    world:Advance(2)
+    for _ = 1, 6 do
+        if F.session.turn ~= maren.full then
+            maren:Do(F.NextTurn)
+            world:Advance(2)
+        end
+    end
+    Eq(F.session.turn, maren.full, "the owner's turn comes")
+    F.target = felguard
+    said = #maren.said
+    maren.rolls = { 19, 4, 4 }
+    maren:Do(maren.addon.Attack, maren.addon, nil, {})
+    world:Advance(4)
+    Check(SaidSince(said, "hits Felguard"), "the owner's own attack hits the creature: " .. tostring(SaidSince(said, "Maren attacks")))
+    local member = F.session.members[felguard]
+    Check(member.hp < member.max, "which loses the hit points")
+    Check(SaidSince(said, "Felguard takes"), "and the log says so")
+    -- a miss deals nothing
+    hp = member.hp
+    maren.rolls = { 1, 4, 4 }
+    maren:Do(maren.addon.Attack, maren.addon, nil, {})
+    world:Advance(4)
+    Eq(member.hp, hp, "a miss deals nothing")
+    maren:Do(F.End)
     world:Advance(2)
 end)
 
