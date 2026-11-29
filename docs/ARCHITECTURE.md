@@ -1045,3 +1045,14 @@ parser), `Integrations/FightStatBlocks.lua`, `UI/FightWindowCreatures.lua`.
   against each option; an attack or a swap is refused when it fits none. The turn's
   count and what is used up live in `db.char.fightCreatures`, under the session's
   id, so they are there after a reload and gone with the next session.
+
+## Changed in 0.20.0: the roster is tiles with pictures
+
+- **`UI/Portrait.lua`** is the widget `RPSheetPortrait`: picture, name, a line of
+  notes, a health bar, and a frame coloured for the turn or the pick. It is the
+  fourth kind of thing that can be clicked, with buttons, tabs and bars.
+- **`Core/Game.lua`**: `Game.Portrait(texture, key)` finds the player's unit in the
+  party or raid and has the game draw the portrait. **`Data/CreatureIcons.lua`**
+  has the icon for everyone else.
+- **`UI/FightWindowRoster.lua`** builds the tiles; a click goes to `F.PickTarget`
+  (`UI/FightWindowTarget.lua`), which also answers an attack that waits.

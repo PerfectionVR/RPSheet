@@ -1,36 +1,50 @@
--- The combat window's top: who is in the fight, in initiative order, each with a
--- health bar that is clicked to pick them; the fight's log (Integrations/FightLog.lua);
+-- The combat window's top: who is in the fight, in initiative order, each a tile
+-- with a picture and a health bar (UI/Portrait.lua) that is clicked to pick them; the fight's log (Integrations/FightLog.lua);
 -- and this character's own line: hit points, Armor Class, and what is left of its turn.
 local _, ns = ...
 local RPSheet = ns.addon
 local UI = ns.UI
 local F = ns.Fight
+local AceGUI = LibStub("AceGUI-3.0")
+
+local function Click(widget, _, button)
+    widget:GetUserData("onClick")(button)
+end
 
 local RED = "|cffff5555"
 
+-- A tile for each combatant, four to a row: the picture, the name, what there is to
+-- say of them now, and their hit points. A click picks them (UI/FightWindowTarget.lua).
 function UI.AddFightRoster(self, body, session)
     local target = F.joined and F.Target()
+    local theme, owner = RPSheet.db.profile.theme, F.IsOwner()
     for _, key in ipairs(F.Roster()) do
         local member = session.members[key]
-        local init = member.init and ("%d"):format(member.init) or "-"
-        local down = member.hp <= 0
-        local name = member.name
-        if key == target then name = RED .. name .. "|r" elseif down then name = UI.GREY .. name .. "|r" end
-        local notes = { "init " .. init, "AC " .. member.ac }
-        if key == target then notes[#notes + 1] = RED .. "target|r" .. UI.GREY end
+        local down, turn = member.hp <= 0, session.turn == key
+        local template = F.Template(member)
+        local usedUp = owner and F.CreatureUsedUp and F.CreatureUsedUp(key) or {}
+        local notes = {}
+        if key == target then notes[#notes + 1] = RED .. "target|r" end
+        if turn then notes[#notes + 1] = UI.MARK .. "turn|r" end
         if down then notes[#notes + 1] = "down" end
-        UI.AddLabel(body, 0.56, ("%s%s%s  %s%s|r"):format(session.turn == key and (UI.MARK .. "> |r") or "", F.MarkIcon(member.mark), name,
-            UI.GREY, table.concat(notes, ", ")), nil, member.name,
-            ("Initiative %s, Armor Class %d, %d of %d hit points.%s%s"):format(member.init and init or "not rolled yet", member.ac, member.hp, member.max,
-                member.npc and "\nRun by the session's owner." or "", session.turn == key and "\nIt is their turn." or ""))
-        local bar = UI.AddBar(body, UI.HealthColor(member.hp, member.max), function()
-            F.target = F.target ~= key and key or nil
-            F.Changed()
-        end, member.name, ("Click to pick %s: your attacks are aimed at them, as with the target buttons of your combat window. Click again to pick no one.%s"):format(
-            member.name, F.IsOwner() and "\nAs the session's owner you also pick here who a saving throw, damage or healing is for, and who a creature of yours attacks." or ""))
-        bar:SetRelativeWidth(0.43)
-        bar:SetValue(member.hp, member.max)
-        bar:SetText(("%d/%d"):format(member.hp, member.max))
+        if #usedUp > 0 then notes[#notes + 1] = "used up" end
+        if #notes == 0 then notes[1] = member.init and ("init %d"):format(member.init) or "no init yet" end
+
+        local tile = AceGUI:Create("RPSheetPortrait")
+        tile:SetStyle(theme, key == target and "target" or turn and "turn" or nil)
+        tile:SetRelativeWidth(0.2495)
+        tile:SetPicture(not member.npc and key or nil, ns.Rules.CreatureIcon(template, not member.npc), down)
+        tile:SetName(F.MarkIcon(member.mark) .. (down and (UI.GREY .. member.name .. "|r") or member.name))
+        tile:SetNote(table.concat(notes, ", "))
+        tile:SetValue(member.hp, member.max, UI.HealthColor(member.hp, member.max))
+        tile:SetUserData("onClick", function() F.PickTarget(key) end)
+        tile:SetCallback("OnClick", Click)
+        UI.AttachTooltip(tile, member.name, ("Initiative %s, Armor Class %d, %d of %d hit points.%s%s%s\n\nClick to pick %s: your attacks are aimed at them. Click again to pick no one.%s"):format(
+            member.init and tostring(member.init) or "not rolled yet", member.ac, member.hp, member.max,
+            member.npc and "\nRun by the session's owner." or "", turn and "\nIt is their turn." or "",
+            #usedUp > 0 and ("\nUsed up: " .. table.concat(usedUp, ", ") .. ".") or "", member.name,
+            owner and "\nAs the session's owner you also pick here who a saving throw, damage or healing is for, and who a creature of yours attacks." or ""))
+        body:AddChild(tile)
     end
 end
 

@@ -21,7 +21,7 @@ local function Playing() return HasCharacter() end
 ---------------------------------------------------------------------------
 local function Clickable(part)
     local kind = part.type
-    if kind == "RPSheetButton" or kind == "RPSheetBar" or kind == "RPSheetTab" then
+    if kind == "RPSheetButton" or kind == "RPSheetBar" or kind == "RPSheetPortrait" or kind == "RPSheetTab" then
         if part.disabled then return false end
         return part.events and part.events.OnClick ~= nil and part.frame:IsVisible()
     end

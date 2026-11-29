@@ -80,7 +80,7 @@ local VARIANTS = {
 local NAMES = { "left", "right", "shift-left", "ctrl-left", "alt-left", "shift-right", "ctrl-right", "alt-right" }
 
 local function Clickable(part)
-    if part.type == "RPSheetBar" then return part.events and part.events.OnClick ~= nil end
+    if part.type == "RPSheetBar" or part.type == "RPSheetPortrait" then return part.events and part.events.OnClick ~= nil end
     if part.type == "RPSheetButton" then return not part.disabled and part.events and part.events.OnClick ~= nil end
     if part.type == "Button" then return part.frame:IsEnabled() end
     return false
