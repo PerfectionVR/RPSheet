@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.21.0
+
+- The game of whoever runs a session is now the referee of the players' turns, not
+  only each player's own game. It counts every player's action, attacks, bonus action,
+  reaction and spell slot, and a line that doesn't fit (out of turn, a second action)
+  is said as refused and nothing comes of it.
+- A d20 must be one the owner's game saw rolled: the game's own roll, which the whole
+  group sees. A line with another die says so. With rolls set to "Self only", and
+  in WoW Forever, the die of a roll in a session comes from the owner's game.
+- Initiative is only taken as the total of a roll that was just announced.
+- Hit points that rise, or an Armor Class or hit point maximum that changes, with
+  nothing rolled or said by that player, is written into the log.
+
+
 ## 0.20.0
 
 - Everyone in a fight is a tile with a picture: a player's own portrait when they

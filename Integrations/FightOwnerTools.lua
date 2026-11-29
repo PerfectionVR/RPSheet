@@ -97,6 +97,7 @@ function F.HealTarget(text)
         return
     end
     if member.npc then return F.ChangeCreatureHP(key, -amount) end
+    F.RefereeHeard(key) -- their hit points rise by the owner's doing (FightReferee.lua)
     if not Tell("D", { to = key, amount = amount, heal = true }) then RPSheet:Print("The healing could not be sent.") end
 end
 

@@ -60,6 +60,7 @@ end
 local function StartTurns(session)
     session.phase, session.round, session.turn = "RUN", 1, session.order[1]
     Say(TurnLine(session, true))
+    F.RefereeTurnStarts(session.turn) -- (FightReferee.lua)
 end
 
 -- The turn goes to the next in the order; after the last one a new round starts.
@@ -94,6 +95,7 @@ local function Advance(from)
     session.turn = session.order[index]
     Say(TurnLine(session, newRound))
     if F.CreatureTurnStarts then F.CreatureTurnStarts(session.turn) end -- (FightCreatureTurn.lua)
+    F.RefereeTurnStarts(session.turn) -- (FightReferee.lua)
 end
 
 ---------------------------------------------------------------------------
@@ -188,6 +190,8 @@ function F.owner.J(sender, data)
     if member then
         -- Back after a reload: the place in the order and the group are kept.
         member.name, member.ac, member.hp, member.max, member.dex = clean.name, clean.ac, clean.hp, clean.max, clean.dex
+        member.attacks = clean.attacks
+        F.RefereeHeard(sender)
     else
         local count = 0
         for _ in pairs(session.members) do count = count + 1 end
@@ -232,6 +236,11 @@ function F.owner.R(sender, data)
     local member = session.members[sender]
     local init = F.Num(data.init, -20, 99, nil)
     if not member or not init or session.phase == "LOBBY" or member.init then return end
+    -- A player's initiative is the total of the line they just said (FightReferee.lua).
+    if not member.npc and sender ~= F.Me() and F.RefereeInitiative(sender) ~= init then
+        Say("reports an initiative that was not rolled in the session: it is not taken.", member)
+        return
+    end
     local before = Before()
     member.init, member.dex = init, F.Num(data.dex, -5, 15, 0)
     Sort(session)
@@ -253,6 +262,15 @@ function F.owner.A(sender, data)
     if not member or text == "" then return end
     local target = type(data.target) == "string" and data.target ~= sender and session.members[data.target]
     local total, die = F.Num(data.total, -50, 200, nil), F.Num(data.die, 1, 20, nil)
+    -- The owner's game is the referee of a player's line (FightReferee.lua).
+    local player = not member.npc and sender ~= F.Me()
+    F.RefereeHeard(sender, data.initiative == true and total or nil)
+    local refused = F.RefereeCharge(sender, member, data)
+    if refused then
+        Say(("%s - refused: %s. Nothing comes of it."):format(text, refused), member)
+        return
+    end
+    if player and die and not F.RefereeSaw(sender, die) then text = text .. " [the die is their own: this game didn't see it rolled]" end
     if target and data.attack == true and total and die then text = F.HitText(text, target, total, die) end
     -- A saving throw the owner asked for (FightOwnerTools.lua).
     local dc = F.Num(data.save, 1, 40, nil)
@@ -277,9 +295,12 @@ function F.owner.H(sender, data)
     local member = F.session.members[sender]
     if not member then return end
     local before, was = Before(), member.hp
-    member.ac = F.Num(data.ac, 0, 60, member.ac)
-    member.max = F.Num(data.max, 1, 9999, member.max)
-    member.hp = F.Num(data.hp, 0, 9999, member.hp)
+    local ac, max, hp = F.Num(data.ac, 0, 60, member.ac), F.Num(data.max, 1, 9999, member.max), F.Num(data.hp, 0, 9999, member.hp)
+    -- What changes with nothing said is said here (FightReferee.lua).
+    local odd = F.RefereeChange(sender, member, ac, max, hp)
+    if odd then Say(odd, member) end
+    member.ac, member.max, member.hp = ac, max, hp
+    member.attacks = F.Num(data.attacks, 1, 4, member.attacks)
     if was > 0 and member.hp == 0 then
         Say("drops to 0 hit points.", member)
     elseif was == 0 and member.hp > 0 then

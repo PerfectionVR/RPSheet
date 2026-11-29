@@ -442,10 +442,12 @@ Integrations\ChatLinks.lua
 Integrations\Fight.lua
 Integrations\FightSend.lua
 Integrations\FightSnapshot.lua
+Integrations\FightReferee.lua
 Integrations\FightOwner.lua
 Integrations\FightPlayer.lua
 Integrations\FightTurn.lua
 Integrations\FightGate.lua
+Integrations\FightDice.lua
 Integrations\FightActions.lua
 Integrations\FightTimers.lua
 Integrations\FightCreatures.lua

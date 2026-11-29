@@ -70,6 +70,7 @@ function F.CleanMember(data)
         ac = Num(data.ac, 0, 60, 10),
         hp = Num(data.hp, 0, 9999, 0),
         max = Num(data.max, 1, 9999, 1),
+        attacks = data.npc ~= true and Num(data.attacks, 1, 4, 1) or nil, -- of a player's Attack action
         npc = data.npc == true or nil, -- run by the session's owner (FightCreatures.lua)
         -- the creature template it was made from (FightStatBlocks.lua)
         template = data.npc == true and type(data.template) == "string" and ns.Rules.CREATURES[data.template] and data.template or nil,
