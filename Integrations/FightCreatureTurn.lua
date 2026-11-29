@@ -226,6 +226,22 @@ function F.CreatureSpent(kind, index, key, target)
     end
 end
 
+-- The names of what the combatant has used up until a roll or a day brings it back.
+function F.CreatureUsedUp(key)
+    local names = {}
+    local session = F.session
+    local template = session and F.Template(session.members[key or ""])
+    local store = RPSheet.db.char.fightCreatures
+    local mine = template and type(store) == "table" and store.id == session.id and store.kept[key]
+    if not mine then return names end
+    for index, force in ipairs(template.forces) do
+        if (force.recharge and mine.spent[index]) or (force.perDay and (mine.day[index] or 0) >= force.perDay) then
+            names[#names + 1] = force.name
+        end
+    end
+    return names
+end
+
 -- The owner gives the combatant whose turn it is another action.
 function F.CreatureAnotherAction()
     local now = F.IsOwner() and Turn(F.session.turn)

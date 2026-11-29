@@ -96,13 +96,13 @@ handles the numbers and gives short summaries in its own words.
   running rolls too and acts when their place comes up.
 - **The combat window** is your own character's place in the fight, in three parts
   that keep their place. On top is who is here, in initiative order, each with a
-  health bar you click to pick them, then your own line: hit points, Armor Class, and
+  picture and health bar: a tile you click to pick them, then your own line: hit points, Armor Class, and
   a square each for your action, bonus action and reaction, green while it is free,
   with "End turn" under it. In the middle are your buttons. At the bottom is the
   fight's log, which scrolls by itself: what the session said, hits in red, misses in
   grey, healing in green. What can be clicked is a button, a tab or a bar.
-- **Your target** is picked in the row of buttons above your actions, one for everyone
-  else in the fight (a click on their health bar does the same). An attack roll at
+- **Your target** is picked by a click on their tile among the pictures on top.
+  An attack roll at
   your target is settled by the session: it says whether it hits. An attack clicked
   with no one picked asks who it is for first.
 - **On your turn** the buttons are what your character can do, behind tabs: its attack,

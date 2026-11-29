@@ -8,7 +8,7 @@ Start()
 
 local FT = ns.Fight
 local characters, rows, actions, greyed, running, tabs, targets = 0, 0, 0, 0, 0, 0, 0
-local CLICKABLE = { RPSheetButton = true, RPSheetTab = true, RPSheetBar = true }
+local CLICKABLE = { RPSheetButton = true, RPSheetTab = true, RPSheetBar = true, RPSheetPortrait = true }
 
 -- The parts of the combat window and of the session window, while they are shown,
 -- and every row in them.

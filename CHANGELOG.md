@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.0
+
+- Everyone in a fight is a tile with a picture: a player's own portrait when they
+  are in your party or raid, an icon by its type for a creature. The tile has the
+  name, hit points and what there is to say: whose turn it is, who is picked, who is
+  down, and for the session's owner what a creature has used up.
+- A click on a tile picks the target, and answers an attack that asks who it is for.
+  The row of target buttons is gone.
+
+
 ## 0.19.0
 
 - A creature's attacks are held to the ones its action is made of: a doomguard makes

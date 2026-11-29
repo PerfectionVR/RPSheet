@@ -61,6 +61,24 @@ function Game.IsPlayer(name)
     return key ~= nil and key == Game.UnitKey("player")
 end
 
+-- Draws the portrait of the player with that key into `texture`: yourself or someone
+-- of your party or raid. False when the game can't (they aren't in your group).
+function Game.Portrait(texture, key)
+    if type(SetPortraitTexture) ~= "function" or type(key) ~= "string" then return false end
+    local units = { "player" }
+    local count = type(GetNumGroupMembers) == "function" and GetNumGroupMembers() or 0
+    local kind = type(IsInRaid) == "function" and IsInRaid() and "raid" or "party"
+    for index = 1, count do units[#units + 1] = kind .. index end
+    for _, unit in ipairs(units) do
+        local ok, found = pcall(Game.UnitKey, unit)
+        if ok and found == key then
+            SetPortraitTexture(texture, unit)
+            return true
+        end
+    end
+    return false
+end
+
 -- A key as a player reads it: "Name" in retail, "Given Family" in Forever.
 function Game.ShortName(key)
     if Game.RegionalNames() then return key end
