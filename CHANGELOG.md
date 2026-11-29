@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.23.0
+
+- A character in a fight is not changed: from the call for initiative until the
+  session is over or left, there is no resting, no level taken or undone and no new
+  character, and the Character, Customize and Import / Export tabs are greyed with a
+  line that says why. While everyone still gathers, nothing is locked.
+
+
 ## 0.22.0
 
 - A player's attack that hits deals its damage by itself: a creature of the session's
