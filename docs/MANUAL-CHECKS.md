@@ -303,3 +303,4 @@ Blocked messages and versions:
 - [ ] O51. In WoW Forever, B attacks in A's session. *The attack is announced and resolved; no "the die is their own".*
 - [ ] O52. On your turn click a Felguard's tile and attack with a weapon until you hit. *The log says the hit and then "Felguard takes ... damage"; its bar goes down by what your line rolled (fire is halved). A miss changes nothing.*
 - [ ] O53. Two players: B hits A. *A's sheet takes the damage, as when the session's owner deals it.*
+- [ ] O54. In a running fight open the settings and type `/sheet rest`. *Character, Customize and Import / Export are greyed, a red line above the tabs says why, and the rest is held back with a line in chat. After the fight all of it is open again.*
