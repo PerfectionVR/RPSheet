@@ -574,7 +574,12 @@ local function BuildEnv(client)
     function env.RandomRoll(low, high)
         local value = table.remove(client.rolls, 1) or math.ceil(high / 2)
         value = math.max(low, math.min(high, value))
-        client:Fire("CHAT_MSG_SYSTEM", ("%s rolls %d (%d-%d)"):format(world.regional and client.full or client.name, value, low, high))
+        local line = ("%s rolls %d (%d-%d)"):format(world.regional and client.full or client.name, value, low, high)
+        -- (the game shows a roll to everyone of the group)
+        for _, other in ipairs(client.group and client.group.members or {}) do
+            if other ~= client and other.online then other:Fire("CHAT_MSG_SYSTEM", line) end
+        end
+        client:Fire("CHAT_MSG_SYSTEM", line)
     end
     env.MenuUtil = { CreateContextMenu = function() end }
     function env.GameTooltip_SetTitle() end
