@@ -253,7 +253,7 @@ Blocked messages and versions:
 - [ ] O1. A types `/sheet combat` and clicks "Start a combat session". *A's chat line says so; B is told and B's combat window offers "Join the session".*
 - [ ] O2. B joins and clicks the skull. *Both windows list both characters with hit points and Armor Class; B has the skull in front of the name.*
 - [ ] O3. A clicks "Call for initiative"; both roll. *Each roll is announced once, by A's game, with the mark; then "Round 1. ...'s turn." and the window of the one whose turn it is opens with "Your turn".*
-- [ ] O4. The one whose turn it is clicks the other's health bar, then attacks. *A's game announces the attack with "hits" or "misses" and the Armor Class.*
+- [ ] O4. The one whose turn it is clicks the other's tile, then attacks. *A's game announces the attack with "hits" or "misses" and the Armor Class.*
 - [ ] O5. Attack again, then hover a greyed action. *The second attack is refused (without Extra Attack); the tooltip says "Not now" and why.*
 - [ ] O6. The other player clicks an attack out of turn on the sheet itself. *Refused with "It is ...'s turn."*
 - [ ] O7. "End turn", round the table twice. *Turn and round lines are announced; the action is free again each turn.*
@@ -268,7 +268,7 @@ Blocked messages and versions:
 - [ ] O16. As a Shaman, rage, then end a later turn without attacking. *You are reminded what keeps a rage up; the rage stays on until you click it off.*
 - [ ] O17. End the session with something still running. *You are told it is yours to end again; it stays on.*
 - [ ] O18. As owner click "Add a combatant you run" and type `Gnoll 13 22 +1`. *A Gnoll row appears for everyone, marked as run by the owner; with initiative called, its roll is announced.*
-- [ ] O19. On the Gnoll's turn click a player's health bar, then, in the session window, "Roll an attack for Gnoll" and type `+5`. *Your game announces the roll and whether it hits that player's Armor Class.*
+- [ ] O19. On the Gnoll's turn click a player's tile, then, in the session window, "Roll an attack for Gnoll" and type `+5`. *Your game announces the roll and whether it hits that player's Armor Class.*
 - [ ] O20. With the player picked, "Deal damage", `7 fire`. *Their sheet takes it (halved if they resist fire) and their hit points in the list follow.*
 - [ ] O21. "Ask for a saving throw", `DEX 15`. *They are told and get a "Roll the Dexterity save" button; after their roll your game adds "succeeds" or "fails against DC 15".*
 - [ ] O22. Pick the Gnoll and deal it more damage than it has. *"Gnoll drops to 0 hit points."; its turn no longer comes up.*
@@ -276,9 +276,9 @@ Blocked messages and versions:
 - [ ] O24. Alone, without a group: `/sheet combat`, "Start a combat session", "Add a creature from the list", the Side tab, "Burning Legion", click Felguard, "Back to the fight". *A Felguard row with AC 17 and 60 hit points; its tooltip in the list showed its attacks.*
 - [ ] O25. "Call for initiative", roll yours. *The Felguard's roll is announced; the turns start.*
 - [ ] O26. On the Felguard's turn click "Fel Battleaxe" without picking anyone. *The roll is announced with hit or miss against your Armor Class; on a hit your sheet takes the slashing and then the fire damage.*
-- [ ] O27. Click the Felguard's health bar, "Deal damage", `10 fire`, then `10 poison`. *5 (resisted), then none (immune).*
-- [ ] O28. Add a Doomguard; on its turn click your own health bar and then "War Stomp". *You get a "Roll the Strength save" button; after your roll the damage follows, halved on a success.*
-- [ ] O29. Look at the combat window in a running fight. *Three parts with a thin line between them: who is here with health bars, your own line with three squares and "End turn" on your turn; the tabs with your buttons; the log. Scrolling one part leaves the others where they are.*
+- [ ] O27. Click the Felguard's tile, "Deal damage", `10 fire`, then `10 poison`. *5 (resisted), then none (immune).*
+- [ ] O28. Add a Doomguard; on its turn click your own tile and then "War Stomp". *You get a "Roll the Strength save" button; after your roll the damage follows, halved on a success.*
+- [ ] O29. Look at the combat window in a running fight. *Three parts with a thin line between them: who is here with tiles, your own line with three squares and "End turn" on your turn; the tabs with your buttons; the log. Scrolling one part leaves the others where they are.*
 - [ ] O30. Take damage until under half, then under a quarter of your hit points. *Your bar turns amber, then red.*
 - [ ] O31. On your turn open each tab. *Each shows its buttons; a tab with nothing usable is grey; a greyed button's tooltip and a click say why. "End turn" stays in the top part.*
 - [ ] O32. Start a session. *A second window, "Session", opens beside the combat window: roster, "Call for initiative", the tools, and on a creature's turn its attacks. End the session: it closes.*
@@ -294,3 +294,6 @@ Blocked messages and versions:
 - [ ] O42. On a Felhound's turn make its Bite and its Grappling Tentacles attack and click Drink Magic ("bonus action"). *All go; a second Bite is refused; a second Drink Magic on the same combatant is refused.*
 - [ ] O43. On a Doomguard's turn click Fel Claw twice. *Fel Claw greys and says its action is 2 Fel Claw and 1 Gore; Gore still goes. On a Naga Myrmidon's turn, after one Trident attack Ocean Blade is greyed and one more Trident goes.*
 - [ ] O44. Use a whelp's breath, then `/reload`. *The breath is still greyed, and attacks made this turn are still counted.*
+- [ ] O45. Look at the tiles of a fight with a player of your party and a creature in it. *The player's tile shows their portrait, the creature's an icon of its type; neither is a green square. The tile of whoever's turn it is has a coloured frame, the picked one a red one, and someone who is down is greyed.*
+- [ ] O46. Click an attack with no one picked, then a tile. *"Who is ... for? Click their picture above." and the attack goes at them. A click on your own tile while it asks does nothing.*
+- [ ] O47. In WoW Forever, look at the same tiles. *Players have their portraits there too.*
